@@ -1,0 +1,276 @@
+/* GRID PRINCIPAL */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: sans-serif;
+}
+
+/* CARDS */
+.dash-card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  position: relative;
+}
+
+/* TEXTOS */
+.gear-display {
+  font-size: 5rem;
+  font-weight: bold;
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+}
+.rpm-display {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+.rpm-label {
+  color: #888;
+  margin-top: -5px;
+}
+
+/* BARRA DE PEDAL */
+.pedal-bar-bg {
+  width: 100%;
+  height: 10px;
+  background: #333;
+  border-radius: 5px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+.pedal-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.1s, background-color 0.2s;
+}
+
+/* --- VISUALIZAÇÃO DO CARRO --- */
+
+.car-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+  width: 100%;
+  flex-grow: 1;
+}
+
+.car-container {
+  position: relative;
+  width: 180px;
+  height: 330px;
+  background-image: url("car_bg.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+}
+
+/* PORTAS */
+.door {
+  position: absolute;
+  background: var(--danger);
+  width: 4px;
+  height: 45px;
+  display: none;
+  box-shadow: 0 0 5px var(--danger);
+  border-radius: 4px;
+}
+
+/* Porta Dianteira Esquerda */
+.d-fl {
+  top: 38%;
+  left: 40px; 
+}
+
+/* Porta Dianteira Direita */
+.d-fr {
+  top: 38%;
+  right: 40px;
+  transform: rotate(0deg);
+}
+
+/* Porta Traseira Esquerda */
+.d-rl {
+  top: 53%;
+  left: 40px;
+  transform: rotate(-1deg);
+}
+
+/* Porta Traseira Direita */
+.d-rr {
+  top: 53%;
+  right: 38.9px;
+  transform: rotate(1deg);
+}
+
+/* --- LUZES --- */
+
+/* Faróis Dianteiros*/
+.lights-front {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 150px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+
+  background: conic-gradient(
+    from 160deg at 50% 100%,
+    rgba(255, 255, 200, 0) 0deg,
+    rgba(255, 255, 220, 0.4) 10deg,
+    rgba(255, 255, 255, 0.6) 20deg,
+    rgba(255, 255, 220, 0.4) 30deg,
+    rgba(255, 255, 200, 0) 40deg
+  );
+
+  -webkit-mask-image: linear-gradient(to top, black 20%, transparent 100%);
+  mask-image: linear-gradient(to top, black 20%, transparent 100%);
+}
+
+.lights-front::before,
+.lights-front::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 60px;
+  height: 100%;
+  background: linear-gradient(to top, rgba(255, 255, 200, 0.6), transparent);
+  filter: blur(8px);
+  transform-origin: bottom center;
+}
+.lights-front::before {
+  left: 45px;
+  transform: rotate(-15deg);
+}
+.lights-front::after {
+  right: 45px;
+  transform: rotate(15deg);
+}
+.lights-front.on {
+  opacity: 1;
+}
+
+/* --- LUZES TRASEIRAS (NOVO ESTILO "LINHA DO PARA-CHOQUE") --- */
+.lights-rear {
+  position: absolute;
+  bottom: 59px;
+  left: 50.7%;
+  transform: translateX(-50%);
+  width: 85px;
+  height: 30px;
+  border-radius: 0 0 50% 50%; /* Faz a curva "sorriso" */
+  border-bottom: 5px solid rgba(255, 30, 30, 0.9);
+
+  /* O Brilho (Neon) */
+  box-shadow: 0 5px 15px rgba(255, 0, 0, 0.8),
+    inset 0 -5px 10px rgba(255, 0, 0, 0.5);
+
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.lights-rear.on {
+  opacity: 1;
+}
+
+/* ÍCONES DE STATUS */
+.status-row {
+  display: flex;
+  gap: 30px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+.status-icon {
+  font-size: 2rem;
+  color: #444;
+  transition: 0.3s;
+}
+.status-icon.active {
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent);
+}
+.status-icon.warn {
+  color: var(--warn);
+  text-shadow: 0 0 8px var(--warn);
+}
+.status-icon.danger {
+  color: var(--danger);
+  text-shadow: 0 0 8px var(--danger);
+}
+.dash-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 30%;
+}
+.dash-card-row {
+  display: flex;
+  gap: 10px;
+}
+.mini-card {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+}
+.value-text {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--accent);
+  margin-top: 5px;
+}
+.speed-overlay {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 3em;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.2);
+  font-family: "Segoe UI", sans-serif;
+}
+.active-blue {
+  color: #2979ff !important;
+  text-shadow: 0 0 10px #2979ff;
+}
+.dash-grid-3col {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 15px;
+  height: calc(100vh - 80px); 
+  padding: 10px;
+}
+
+/* Responsividade: Vira coluna única no celular */
+@media (max-width: 900px) {
+  .dash-grid-3col {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .dash-column {
+    width: 100%;
+  }
+}
+
+/* Centralização do Volante */
+.steering-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}

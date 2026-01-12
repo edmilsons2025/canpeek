@@ -1,0 +1,54 @@
+:root {
+  --bg: #121212;
+  --card: #1e1e1e;
+  --text: #e0e0e0;
+  --accent: #00e676;
+  --danger: #ff5252;
+  --warn: #ffb74d;
+  --highlight: #ff4081;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", monospace;
+  background: var(--bg);
+  color: var(--text);
+  padding-top: 130px;
+}
+/* Navbar & Session */
+.navbar {
+  position: fixed; top: 0; width: 100%; height: 60px;
+  background: var(--card); border-bottom: 1px solid #333;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; z-index: 1000; box-sizing: border-box;
+}
+.brand { color: var(--accent); font-weight: bold; font-size: 1.2rem; }
+.session-bar {
+  position: fixed; top: 60px; width: 100%; height: 60px;
+  background: #181818; border-bottom: 2px solid var(--accent);
+  display: flex; align-items: center; padding: 0 20px; gap: 15px;
+  z-index: 999; box-sizing: border-box;
+}
+/* Botões e Inputs */
+.nav-btn {
+  background: none; border: none; color: #888; cursor: pointer;
+  font-size: 1rem; padding: 8px; border-radius: 4px; transition: 0.2s;
+}
+.nav-btn:hover { background: #333; }
+.nav-btn.active { color: var(--accent); background: #252525; }
+.session-input {
+  background: #252525; border: 1px solid #444; color: white;
+  padding: 8px; border-radius: 4px;
+}
+.btn-action { padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; color: white; }
+.btn-record { background: var(--accent); color: black; }
+.modal {
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.8); z-index: 2000;
+  align-items: center; justify-content: center;
+}
+.modal-content {
+  background: var(--card); padding: 20px; border-radius: 8px;
+  text-align: center; border: 1px solid var(--accent); width: 300px;
+}
+.status-offline { color: red; font-size: 0.8em; font-weight: bold; }
+.status-online { color: var(--accent); font-size: 0.8em; font-weight: bold; }

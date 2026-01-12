@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CANPeek | Analyzer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard/dashboard.css" />
+    <link rel="stylesheet" href="sheets/sheets.css" />
+    <link rel="stylesheet" href="charts/charts.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="brand">
+        <i class="fa-solid fa-microchip"></i> CANPeek
+      </div>
+      <div class="nav-controls">
+        <button class="nav-btn" data-target="dashboard">
+          <i class="fa-solid fa-gauge-high"></i> Painel
+        </button>
+        <button class="nav-btn active" data-target="sheets">
+          <i class="fa-solid fa-list"></i> Tabela
+        </button>
+        <button class="nav-btn" data-target="charts">
+          <i class="fa-solid fa-chart-line"></i> Gráficos
+        </button>
+        <button class="nav-btn" data-target="player">
+          <i class="fa-solid fa-file-csv"></i> Player
+        </button>
+      </div>
+      <span id="connectionStatus" class="status-offline">OFFLINE</span>
+    </nav>
+
+    <div class="session-bar">
+      <input type="text" id="sessionName" class="session-input" placeholder="Nome da Sessão..." />
+      <button id="btnRec" class="btn-action btn-record" onclick="window.toggleRec()">
+        <i class="fa-solid fa-circle"></i> GRAVAR
+      </button>
+      <span id="recStatus" style="display: none; color: var(--danger); font-weight: bold; margin-left: 10px;">
+        GRAVANDO: <span id="recCount">0</span>
+      </span>
+      <div style="flex-grow: 1"></div>
+      <button class="nav-btn" id="btnClear" title="Limpar Dados">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </div>
+
+    <div id="app-container"></div>
+
+    <div id="labelModal" class="modal">
+      <div class="modal-content">
+        <h3>Nomear ID</h3>
+        <p id="modalIdDisplay">ID: --</p>
+        <input type="hidden" id="modalIdHidden" />
+        <input type="text" id="modalLabelInput" class="session-input" style="width: 90%" />
+        <div class="modal-actions">
+            <button class="btn-action" id="btnModalCancel" style="background: #555">Cancelar</button>
+            <button class="btn-action btn-record" id="btnModalSave">Salvar</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

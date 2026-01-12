@@ -1,0 +1,63 @@
+/* data/sheets/sheets.css */
+
+/* Container da Tabela */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  /* Fonte monoespaçada ajuda a alinhar os bytes hexadecimais */
+  font-family: "Courier New", monospace;
+  font-size: 1.1em;
+  margin-bottom: 50px; /* Espaço extra no final */
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid #333;
+  padding: 8px;
+  text-align: center;
+}
+
+/* Cabeçalho Fixo (Sticky Header) */
+.data-table th {
+  background: #252525;
+  color: var(--accent);
+  position: sticky;
+  /* 60px da Navbar + 60px da SessionBar = 120px */
+  top: 120px; 
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Células de Byte (Interativas) */
+.byte-cell {
+  cursor: pointer;
+  width: 40px;
+  transition: background 0.1s;
+}
+.byte-cell:hover {
+  border: 1px solid var(--accent);
+  background-color: #333;
+}
+
+/* Coluna de ID (Alinhada à esquerda e clicável) */
+.id-cell {
+  text-align: left !important;
+  padding-left: 15px !important;
+  color: var(--accent);
+  font-weight: bold;
+  cursor: pointer;
+  width: 200px;
+}
+.id-cell:hover {
+  text-decoration: underline;
+  color: white;
+}
+
+/* Classe para piscar quando o valor muda */
+.changed {
+  background-color: var(--highlight);
+  color: white;
+  font-weight: bold;
+  transition: background-color 0s; /* Muda instantaneamente... */
+}
+/* ...o JS remove a classe depois, criando o efeito de fade-out */

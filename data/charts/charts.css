@@ -1,0 +1,18 @@
+/* data/charts/charts.css */
+
+.cards-grid {
+  display: grid;
+  /* Cria colunas automaticamente: mínimo de 300px, máximo o que der */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+/* Caso queira um ajuste específico para os cards APENAS nesta aba,
+   você pode sobrescrever aqui. Por enquanto, vamos manter simples. */
+   
+/* Exemplo de ajuste fino para a fonte dos bytes nos cards */
+.cards-grid .dash-card div[id^="ctxt-"] {
+    font-size: 1.1em;
+    letter-spacing: 2px; /* Espaça mais os bytes para leitura fácil */
+}
