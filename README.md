@@ -26,7 +26,7 @@ O ESP32 possui dois modos de operação Wi-Fi neste projeto:
 
 > **❗ IMPORTANTE:** O Modo AP serve **apenas** para a configuração inicial. A performance de transmissão de dados nele é limitada, causando lentidão e travamentos no Dashboard.
 >
-> **A recomendação oficial é conectar o ESP32 à sua rede Wi-Fi local.** Isso garante baixa latência, alta velocidade e uma experiência fluida.
+> **A recomendação oficial é conectar o ESP32 à sua rede Wi-Fi local (Hotspot do celular ou Roteador de garagem).** Isso garante baixa latência, alta velocidade e uma experiência fluida.
 
 ---
 
@@ -36,7 +36,7 @@ O projeto utiliza componentes acessíveis e fáceis de encontrar:
 
 1.  **Placa de Desenvolvimento ESP32** (ESP32-DevKit V1 ou similar).
 2.  **Transceiver CAN SN65HVD230** (Funciona em 3.3V, ideal para o ESP32. **Não use módulos TJA1050 de 5V diretamente**).
-3.  Fios Jumper e conexão com o OBD2 ou fiação CAN do veículo.
+3.  **Fios Jumper** e conexão com o OBD2 ou fiação CAN do veículo.
 
 ### Esquema de Ligação
 
@@ -51,7 +51,7 @@ A pinagem padrão está definida no arquivo `src/config.h`:
 | | **CAN H** | Conectar ao pino CAN High do Veículo (OBD2 pino 6) |
 | | **CAN L** | Conectar ao pino CAN Low do Veículo (OBD2 pino 14) |
 
-> **Nota sobre Resistores:** O barramento CAN exige terminadores de 120Ω nas pontas. A maioria dos módulos SN65HVD230 vem com um resistor SMD de 120Ω soldado. Se você estiver apenas "escutando" (sniffing) em um barramento veicular já existente, esse resistor pode alterar a impedância da rede. Se tiver problemas de comunicação, tente remover o resistor do módulo.
+> **Nota sobre Resistores:** O barramento CAN exige terminadores de 120Ω nas pontas. A maioria dos módulos SN65HVD230 vem com um resistor SMD de 120Ω soldado (geralmente marcado como R2). Se você estiver apenas "escutando" (sniffing) em um barramento veicular já existente (OBD2), esse resistor pode alterar a impedância da rede. **Se tiver problemas de comunicação, tente remover o resistor de 120Ω do módulo.**
 
 ---
 
@@ -87,4 +87,29 @@ Facilita o desenvolvimento sem precisar levar o notebook para dentro do motor ou
 2.  No **PlatformIO**, edite o `platformio.ini`:
     ```ini
     upload_protocol = espota
-    upload_port = canpeek.local  ; Ou o endereço IP do ESP32
+    upload_port = canpeek.local   ; Ou o endereço IP do ESP32
+    ; upload_flags = --auth=admin ; Se você definiu senha no código
+    ```
+3.  Clique em "Upload". O firmware será enviado via Wi-Fi.
+
+---
+
+## 🤝 Contribua com a Comunidade (Database de IDs)
+
+A engenharia reversa é um trabalho colaborativo! Se você descobriu os IDs do seu carro usando o CANPeek, **por favor, compartilhe com a comunidade.** Isso ajudará outros usuários a configurarem seus Dashboards mais rapidamente.
+
+**Como contribuir:**
+1.  Abra uma **Issue** ou um **Pull Request** neste repositório.
+2.  Informe o **Modelo, Ano e Versão** do veículo.
+3.  Liste os IDs descobertos.
+
+**Exemplo de contribuição:**
+```text
+Veículo: Honda Civic LXR 2.0 (2014)
+Protocolo: CAN 500kbps
+
+IDs Descobertos:
+- RPM: ID 0x1DC, Bytes 0 e 1 (Fórmula: (A * 256 + B) / 4)
+- Velocidade: ID 0x158, Byte 4
+- Temperatura Água: ID 0x324, Byte 0 (Fórmula: A - 40)
+- Porta Motorista Aberta: ID 0x400, Byte 2, Bit 0
